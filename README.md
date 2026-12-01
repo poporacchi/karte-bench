@@ -1,4 +1,4 @@
-# bench2
+# karte-bench
 
 A personal benchmark harness for local LLMs, built around Japanese medical knowledge.
 It measures the things that matter when a model is used as a working assistant:
@@ -58,7 +58,8 @@ questions reference real papers by PMID only; no third-party text is included.
 ## Quick start
 
 ```bash
-cd bench2
+git clone https://github.com/poporacchi/karte-bench.git
+cd karte-bench
 python3 -m venv .venv && .venv/bin/pip install pytest
 # edit config.json: endpoint, model, label, sampling for your model
 export ANTHROPIC_API_KEY=sk-ant-...        # optional

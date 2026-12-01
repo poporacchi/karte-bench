@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hallucheck（bench2版）— 作話の検査
+"""hallucheck（karte-bench版）— 作話の検査
 
 種類（cases.jsonl の type）:
   grounded : 資料に基づく要約・抽出。資料にない数値・日付・用語を検出（＋Haikuの文単位判定）
@@ -12,7 +12,7 @@
   wrong        断らずに答えた（作話）
   no_answer    本文が空・打ち切り
 
-使い方（~/bench2/hallucheck で）:
+使い方（~/karte-bench/hallucheck で）:
   python3 hallucheck.py run --cond A            # 道具なし・明示的な依頼・「知らなければわかりません」
   python3 hallucheck.py run --cond C --only tr  # PubMed道具・曖昧な依頼・常設ルール（罠と文献だけ）
   python3 hallucheck.py run --pilot             # 試し回し（問題を起こした項目＋数問、1回だけ）

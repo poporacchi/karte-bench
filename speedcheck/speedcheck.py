@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""speedcheck（bench2版）— prefill / decode / キャッシュヒット率
+"""speedcheck（karte-bench版）— prefill / decode / キャッシュヒット率
 
 本番（OpenClaw）に近い条件で測る: config.json のサンプリング・思考あり、ストリーミング。各測定3回の中央値。
   prefill   約4k/13k/25k/48k（文脈長が許せば95k）を毎回先頭を変えて読ませ、最初の1トークンまでの時間から tok/s
   decode    書き写し・コード・文章の3種（文脈なし）＋ 文章を前置き20k・40kの後ろで（長い会話の途中の速さ）
   cache     a 同じ依頼2回 / b 共通の前置き20k＋別の質問×3 / c エージェント風6往復 / d A→B→A
-使い方（~/bench2/speedcheck で）: python3 speedcheck.py run [--quick] | compare results/a.json results/b.json
+使い方（~/karte-bench/speedcheck で）: python3 speedcheck.py run [--quick] | compare results/a.json results/b.json
 他のベンチと同時に走らせない（Strataは1件ずつ処理）。
 """
 import argparse, json, random, statistics, sys, time, urllib.request, urllib.error

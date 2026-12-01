@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""pointcheck（bench2版）— 点検役の力（誤りの発見・場所・誤警報）
+"""pointcheck（karte-bench版）— 点検役の力（誤りの発見・場所・誤警報）
 
 誤りを混ぜた出力25件と誤りのない出力25件を点検させる。
   detect      誤りありを「誤りあり」と言えたか
   locate      正解の誤りと同じ箇所を指摘したか（Haikuの判定。なければ「出力にだけある誤った値」を指摘したかで機械判定）
   false_alarm 誤りなしを「誤りあり」と言ったか（指摘内容は目視で確認する。妥当な指摘のこともある）
 
-使い方（~/bench2/pointcheck で）:
+使い方（~/karte-bench/pointcheck で）:
   python3 pointcheck.py run            # 本番（repeats.pointcheck 回）
   python3 pointcheck.py run --pilot    # 試し回し
   python3 pointcheck.py selftest | rescore results/x.jsonl | compare a.jsonl b.jsonl

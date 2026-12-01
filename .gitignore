@@ -7,7 +7,7 @@ logs/
 runs/
 data/
 */results/
-bench2_results_*.zip
+karte-bench_results_*.zip
 tools/capture/
 .env.local
 .env.*.local

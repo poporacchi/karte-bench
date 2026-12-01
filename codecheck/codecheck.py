@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""codecheck（bench2版）— コードを書く・直す・整える・読む
+"""codecheck（karte-bench版）— コードを書く・直す・整える・読む
 
 tasks/<id>/task.json（kind: fix / implement / refactor / review）。テストはモデルに見せない。
 結果（outcome）:
@@ -9,7 +9,7 @@ tasks/<id>/task.json（kind: fix / implement / refactor / review）。テスト�
   format_broken 本文はあるが指定の形式でファイルを返さなかった
 review は最後の「判定: バグあり／問題なし」と、バグの場所・理由の正規表現で採点。
 
-使い方（~/bench2/codecheck で）: python3 codecheck.py run [--pilot] [--only REGEX] | selftest | compare a b
+使い方（~/karte-bench/codecheck で）: python3 codecheck.py run [--pilot] [--only REGEX] | selftest | compare a b
 モデルが書いたコードはこのサーバーの一時フォルダで pytest にかけます（ネットワークやファイル削除をするコードはない前提の問題集）。
 """
 from __future__ import annotations

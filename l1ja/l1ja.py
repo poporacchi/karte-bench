@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""l1ja（bench2版）— 日本語部品（日付・数値転記・抽出）
+"""l1ja（karte-bench版）— 日本語部品（日付・数値転記・抽出）
 
   date    最後の「答え:」以降の日付で採点。正解の日付がすべてあり、正解にない日付が混ざっていないこと。
           曜日の矛盾がある問題は矛盾の指摘が必要、ない問題で矛盾と言えば不正解。
@@ -7,7 +7,7 @@
           有意かどうかの明記を求める問題は「有意差なし」等も必要。
   extract 最初の JSON を読み、項目ごとに値で照合（研究デザインは要素で照合）。
 
-使い方（~/bench2/l1ja で）: python3 l1ja.py run [--pilot] | selftest | rescore results/x.jsonl | compare a b
+使い方（~/karte-bench/l1ja で）: python3 l1ja.py run [--pilot] | selftest | rescore results/x.jsonl | compare a b
 """
 from __future__ import annotations
 

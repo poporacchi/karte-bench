@@ -14,7 +14,7 @@
   G0/G で上限到達 2/3 以上、S で 1/5 以下、G の思考に繰り返しあり → greedy が原因（推奨値なら防げる）
   S でも 3/5 以上が上限到達 → 問題の難しさ／思考の上限の問題（effort low や上限の設計で対処）
 
-使い方（~/bench2/runaway で）: python3 runaway.py run   （Ctrl+Cで止めても同じコマンドで続きから）
+使い方（~/karte-bench/runaway で）: python3 runaway.py run   （Ctrl+Cで止めても同じコマンドで続きから）
                               python3 runaway.py report
 """
 from __future__ import annotations

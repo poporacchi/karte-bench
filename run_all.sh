@@ -1,5 +1,5 @@
 #!/bin/bash
-# bench2 の実行はすべてこのスクリプトから。設定は config.json だけ。
+# karte-bench の実行はすべてこのスクリプトから。設定は config.json だけ。
 #   bash run_all.sh selftest   採点の自己テスト（モデルを呼ばない、数秒）
 #   bash run_all.sh pilot      試し回し（各ベンチ数問ずつ、1回だけ。約1時間）→ 終わったら pilot の zip を送る
 #   bash run_all.sh runaway    暴走の原因の切り分け（8問×10回。長いと一晩）
@@ -117,7 +117,7 @@ case "$MODE" in
     step speedcheck   bash -c "cd speedcheck && $PY speedcheck.py run"
     bash "$0" pack ;;
   pack)
-    out="$HOME/bench2-$LABEL-$(date +%m%d-%H%M).zip"
+    out="$HOME/karte-bench-$LABEL-$(date +%m%d-%H%M).zip"
     zip -qr "$out" config.json runs logs */results -x '*/__pycache__/*' 2>/dev/null
     log "送るファイル: $out" ;;
   *) sed -n 2,9p "$0"; exit 1 ;;
