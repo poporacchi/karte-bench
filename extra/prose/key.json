@@ -1,0 +1,26 @@
+{
+  "g1_logic": {
+    "A": "qwen47",
+    "B": "sushi",
+    "C": "looped",
+    "D": "inkling"
+  },
+  "g2_novel": {
+    "A": "inkling",
+    "B": "sushi",
+    "C": "looped",
+    "D": "qwen47"
+  },
+  "g3_paper": {
+    "A": "sushi",
+    "B": "qwen47",
+    "C": "looped",
+    "D": "inkling"
+  },
+  "g4_essay": {
+    "A": "sushi",
+    "B": "looped",
+    "C": "inkling",
+    "D": "qwen47"
+  }
+}

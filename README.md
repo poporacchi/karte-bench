@@ -22,6 +22,10 @@ An external tool-calling benchmark (tool-eval-bench) can be run through the
 included capture proxy (`tools/capture_proxy.py`); it is not part of this
 repository and is entirely optional.
 
+## Additional benchmarks
+
+- [`extra/prose`](extra/prose/) — long-form writing (logic / fiction / paper-style / essay), four local LLMs, all raw outputs and scores published.
+
 ## Design notes
 
 - **One config file.** Every generation setting (endpoint, model, sampling,
