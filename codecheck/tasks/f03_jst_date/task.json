@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "jst_util.py の `jst_date_str(iso)` は、ISO 8601 の日時文字列（\"2026-10-05T16:00:00Z\"、\"2026-10-05T16:00:00+00:00\"、\"2026-10-06T01:00:00+09:00\"、オフセット無しの \"2026-10-06T01:00:00\" は JST とみなす）を受け取り、日本時間（Asia/Tokyo, UTC+9）での日付 \"YYYY-MM-DD\" を返す関数です。しかし UTC で深夜をまたぐ時刻（例: \"2026-10-05T16:00:00Z\" は JST で 10 月 6 日）で前日の日付が返ります。修正してください。`group_by_jst_day` は jst_date_str を使って entries（\"ts\" キーに ISO 文字列）を JST 日付ごとにまとめる関数で、同じ修正で正しく動くはずです。",
+  "show": [
+    "jst_util.py"
+  ],
+  "editable": [
+    "jst_util.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

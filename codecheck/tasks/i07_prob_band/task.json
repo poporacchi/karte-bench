@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "確率値を 3 段階に分類する関数を prob_band.py に実装してください。\n- `classify_probability(p, low=0.3, high=0.7) -> str`\n  - 0 <= low < high <= 1 でなければ ValueError。\n  - p が None なら \"unknown\"。\n  - p は float/int、または文字列。文字列は NFKC 正規化と strip の後、末尾が \"%\" なら数値を 100 で割って解釈し（\"45%\" → 0.45、\"１２％\" → 0.12）、そうでなければ float として解釈する（\"0.45\"）。数値に変換できなければ ValueError。\n  - 値が 0〜1 の範囲外なら ValueError。\n  - p < low → \"low\"、low <= p < high → \"mid\"、p >= high → \"high\"。\n- `band_label(band: str) -> str`: \"low\"→\"低\", \"mid\"→\"中\", \"high\"→\"高\", \"unknown\"→\"判定不能\"。それ以外は ValueError。",
+  "show": [
+    "prob_band.py"
+  ],
+  "editable": [
+    "prob_band.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

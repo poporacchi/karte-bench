@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "plan.md 風の Markdown チェックリストを扱う関数を plan_md.py に実装してください。\nタスク行とは、任意個の先頭空白、\"-\" または \"*\"、1 個以上の空白、\"[ ]\"/\"[x]\"/\"[X]\"、1 個以上の空白、空でないテキスト、という形式の行です（例: \"  - [x] RAG の索引更新\"）。\n- `parse_plan(md: str) -> list[dict]`: タスク行を出現順に {\"text\": テキスト（末尾空白除去）, \"done\": bool, \"indent\": 先頭空白の文字数, \"line\": 1 始まりの行番号} で返す。タスク行以外は無視。\n- `toggle_task(md: str, text: str) -> str`: text と完全一致する最初のタスクの done を反転した Markdown を返す（\"[ ]\"→\"[x]\"、\"[x]\"/\"[X]\"→\"[ ]\"）。他の行や空白、改行は一切変更しない。見つからなければ ValueError。\n- `progress(md: str) -> tuple[int, int]`: (完了数, 総数)。タスクが無ければ (0, 0)。",
+  "show": [
+    "plan_md.py"
+  ],
+  "editable": [
+    "plan_md.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

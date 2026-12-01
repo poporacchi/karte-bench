@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "pubmed_fetch.py の `fetch_summaries(pmids, fetcher)` は、ネットワーク障害や JSON の破損が起きても黙って [] を返すため、Discord bot 側で「該当なし」と誤表示されてしまいます。fetcher が例外を送出した場合、または応答が JSON として解釈できない場合は `FetchError` を送出し（元の例外を `__cause__` として連鎖させる: `raise FetchError(...) from e`）、それ以外の挙動は変えないように修正してください。\n仕様: pmids が空なら fetcher を呼ばず []。応答 JSON の result.uids の順に、対応エントリがあり \"error\" キーを持たないものだけ {\"pmid\", \"title\"} にして返す。",
+  "show": [
+    "pubmed_fetch.py"
+  ],
+  "editable": [
+    "pubmed_fetch.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

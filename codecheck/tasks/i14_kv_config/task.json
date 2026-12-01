@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "簡易な key=value 設定ファイルのパーサ `parse_config(text: str, env: dict | None = None) -> dict[str, str]` を kvconfig.py に実装してください。\n- 1 行 1 設定。行の前後の空白は無視。空行、および先頭が \"#\" か \";\" の行はコメントとして無視する。\n- 行頭の \"export \" は無視する（\"export KEY=value\" も可）。\n- 最初の \"=\" で key と value に分ける。key・value とも前後の空白を除去する。value に \"=\" が含まれていてもよい。\n- value 全体が同じ種類の引用符（\" または '）で囲まれていれば引用符を外す（引用符の中の空白や \"#\" はそのまま残す。エスケープ処理は不要）。\n- value 中の \"${NAME}\" は env（dict。None なら空 dict）の値で置換する。NAME が無ければ空文字に置換する。os.environ は参照しない。\n- key が重複した場合は後の行が優先。\n- \"=\" が無い非コメント行、または key が空の行は ValueError（メッセージに行番号を含める）。",
+  "show": [
+    "kvconfig.py"
+  ],
+  "editable": [
+    "kvconfig.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

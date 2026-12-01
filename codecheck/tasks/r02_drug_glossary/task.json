@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "drug_norm.py は薬剤名の表記ゆれ（商品名、英語名、塩表記、半角カナ）を一般名に正規化しますが、同じ比較ロジックが `normalize_drug` と `normalize_rows` に重複しています。次のようにリファクタリングしてください（挙動は変えない）。\n- モジュールレベルに `GLOSSARY: dict[str, str]` を定義し、表記ゆれ（NFKC 正規化・strip・小文字化した形）→ 一般名 を持たせる。\n- `normalize_drug(name)` は NFKC 正規化と strip を行い、小文字化したキーで GLOSSARY を引いて一般名を返す。該当が無ければ NFKC 正規化・strip 済みの名前（小文字化はしない）を返す。if 文は 1 つ以下。\n- `normalize_rows(rows)` は各行の \"drug\" を normalize_drug で正規化した新しい dict のリストを返す（元の rows は変更しない）。比較ロジックを重複させず、必ず normalize_drug を呼ぶこと。",
+  "show": [
+    "drug_norm.py"
+  ],
+  "editable": [
+    "drug_norm.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

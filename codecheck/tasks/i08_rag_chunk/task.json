@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "RAG 用の文単位チャンク分割を rag_chunk.py に実装してください。\n- `split_sentences(text: str) -> list[str]`: text を改行で行に分け、各行をさらに \"。\" の直後で区切る（\"。\" は文の末尾に残す）。各文は strip し、空文は捨てる。改行自体は結果に含めない。\n- `chunk_sentences(text: str, max_chars: int = 300, overlap: int = 1) -> list[str]`:\n  - split_sentences の結果を先頭から順に、文の合計文字数が max_chars 以下に収まる限り 1 つのチャンクにまとめる。チャンク文字列は文を \"\" で連結したもの。\n  - 各チャンクは必ず 1 文以上の新しい文を含む。1 文だけで max_chars を超える文は、それ単独で 1 チャンクになる。\n  - 次のチャンクは直前チャンクの末尾 overlap 文を先頭に引き継ぐ（overlap=0 なら引き継がない）。引き継いだ文も max_chars の計算に含める。引き継ぎ文と次の新しい文の合計が max_chars を超える場合は、古い引き継ぎ文から順に捨てて収まるようにする。\n  - text が空（文が 0 個）なら []。\n例: text=\"あ。い。う。え。\", max_chars=4, overlap=1 → [\"あ。い。\", \"い。う。\", \"う。え。\"]",
+  "show": [
+    "rag_chunk.py"
+  ],
+  "editable": [
+    "rag_chunk.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

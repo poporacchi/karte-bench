@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "jsonl_rotate.py の `rotate(path, backups)` は JSONL ログを app.jsonl → app.jsonl.1 → app.jsonl.2 … と世代管理する関数ですが、実行すると世代ファイルの内容が失われたり欠番が出たりします（例: .1 と .2 と .3 がある状態で rotate すると .2 が消え、.3 に古い .1 の内容が入る）。正しくローテーションするよう修正してください。\n仕様: rotate 後、path は存在せず、path.1 に元の path の内容、path.k+1 に元の path.k の内容（k = 1..backups-1）が入る。元の path.backups は削除される。存在しない世代は飛ばす。path 自体が無ければ何もしない。`append_jsonl(path, record, max_bytes, backups)` は、追記後のサイズが max_bytes を超えるなら先に rotate してから、record を ensure_ascii=False の JSON 1 行として追記する。",
+  "show": [
+    "jsonl_rotate.py"
+  ],
+  "editable": [
+    "jsonl_rotate.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

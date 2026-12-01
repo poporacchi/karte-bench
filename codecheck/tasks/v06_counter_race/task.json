@@ -1,0 +1,8 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "usage_counter.py"
+  ],
+  "answer_regex": "(?s)(?=.*increment_count)(?=.*(競合|race|ロック|lock|同時|並行|排他|atomic|アトミック|スレッドセーフ|thread.?safe|上書き|失われ|lost update))"
+}

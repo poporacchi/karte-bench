@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "pubmed_url.py は PubMed E-utilities の URL を文字列連結と手作業の replace で組み立てています。次のようにリファクタリングしてください（生成される URL のクエリパラメータの内容は変えない）。\n- 補助関数 `_build_url(endpoint: str, params: dict) -> str` を追加し、BASE + endpoint + \"?\" + urllib.parse.urlencode(params) で URL を作る。値が None のパラメータは除外する。\n- `build_esearch_url` と `build_esummary_url` は手作業のエスケープをやめ、必ず _build_url を呼ぶ。\n- パラメータは現状どおり: esearch は db=pubmed, retmode=json, term, retmax、mindate 指定時のみ mindate, maxdate（省略時 \"3000\"）, datetype=pdat。esummary は db=pubmed, retmode=json, id（pmid をカンマ区切り）。\n- urllib.parse.urlencode をソース中で使用すること。",
+  "show": [
+    "pubmed_url.py"
+  ],
+  "editable": [
+    "pubmed_url.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

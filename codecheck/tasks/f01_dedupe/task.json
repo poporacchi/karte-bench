@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "dedupe_patients は患者IDの重複を除き、各IDで最も新しい受診日の行を残すはずですが、テストが落ちます。原因を直してください。",
+  "show": [
+    "dedupe.py"
+  ],
+  "editable": [
+    "dedupe.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

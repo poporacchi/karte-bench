@@ -1,0 +1,8 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "daily_digest.py"
+  ],
+  "answer_regex": "(?s)(?=.*today_jst_str)(?=.*(utc|UTC|JST|タイムゾーン|時差|timezone|tz|9時間|日付がずれ|日本時間|now\\(JST\\)|astimezone))"
+}

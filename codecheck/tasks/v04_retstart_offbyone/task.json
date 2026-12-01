@@ -1,0 +1,8 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "pubmed_page.py"
+  ],
+  "answer_regex": "(?s)(?=.*fetch_page)(?=.*(retstart|\\+ ?1|オフセット|offset|1件目|先頭|最初の|ずれ|skip|飛ば|抜け|欠け|off.by.one))"
+}

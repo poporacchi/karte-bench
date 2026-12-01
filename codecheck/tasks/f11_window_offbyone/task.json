@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "windows.py の `sliding_windows(items, size, step)` は、RAG 用に文リストを重なり付きの窓に分ける関数ですが、末尾の要素が窓に含まれないことがあります（例: [1,2,3,4,5], size=3, step=2 → [[1,2,3]] しか返らず 4,5 が落ちる）。すべての要素がいずれかの窓に含まれるよう修正してください。\n仕様: 窓の開始位置は 0, step, 2*step, ...。ある窓が末尾の要素（インデックス len-1）を含んだ時点で終了する。最後の窓は size より短くてよい。len(items) <= size なら [items]（コピー）。items が空なら []。size < 1 または step < 1 は ValueError。`chunk_with_overlap(sentences, size, overlap)` は sliding_windows(sentences, size, size - overlap) と同じで、overlap >= size なら ValueError。",
+  "show": [
+    "windows.py"
+  ],
+  "editable": [
+    "windows.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

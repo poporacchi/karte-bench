@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "年齢計算の関数を age_calc.py に実装してください。\n- `age_at(birth, ref) -> int`: birth（生年月日）と ref（基準日）は datetime.date または \"YYYY-MM-DD\" 文字列。基準日時点の満年齢を返す。誕生日当日に 1 歳増える。2月29日生まれは、うるう年でない年は 3月1日に加齢する（2月28日時点ではまだ加齢しない）。ref < birth なら ValueError。\n- `age_band(age: int) -> str`: 0〜64 → \"64歳以下\"、65〜74 → \"前期高齢者\"、75 以上 → \"後期高齢者\"。負数は ValueError。",
+  "show": [
+    "age_calc.py"
+  ],
+  "editable": [
+    "age_calc.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "claude_client.py"
+  ],
+  "answer_regex": "(?s)(?=.*load_api_key)(?=.*(ログ|log|出力|記録|漏|平文|マスク|mask|masked|秘密|secret|露出|expos))"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "合成データの処方 CSV を薬剤×年で集計する `aggregate_prescriptions(csv_text: str) -> list[dict]` を rx_aggregate.py に実装してください。\n- csv_text はヘッダ付き CSV（csv モジュールで読む）。列は patient_id, date, drug, dose（他の列があっても無視）。\n- date は \"YYYY-MM-DD\" または \"YYYY/MM/DD\"（月日は 1〜2 桁可、全角数字可）。解釈できない・存在しない日付の行はスキップ。\n- drug は前後の空白を除去し unicodedata.normalize(\"NFKC\") で正規化する。正規化後に空ならスキップ。\n- patient_id は前後空白除去。\n- 戻り値: {\"drug\": str, \"year\": int, \"prescriptions\": 行数, \"patients\": 異なる patient_id の数} を (drug, year) の昇順で並べたリスト。\n- csv_text が空、またはデータ行が無ければ []。",
+  "show": [
+    "rx_aggregate.py"
+  ],
+  "editable": [
+    "rx_aggregate.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

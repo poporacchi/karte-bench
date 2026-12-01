@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "mmse_trend.py の `annual_change(points)` は MMSE の測定点 [(date, score), ...] から「年あたりの変化量」を返す関数ですが、測定間隔が 1 年未満だと ZeroDivisionError になり、1 年以上でも整数年に切り捨てられて不正確です。修正してください。\n仕様: points を日付順に並べ、最初と最後の点で (末尾スコア - 先頭スコア) / (日数 / 365.25) を計算し、小数第 2 位に round した float を返す。点が 2 つ未満、または最初と最後が同じ日付なら None。`trend_label(change)` は None → \"判定不能\"、change <= -2 → \"悪化\"、change >= 2 → \"改善\"、それ以外 → \"安定\"。",
+  "show": [
+    "mmse_trend.py"
+  ],
+  "editable": [
+    "mmse_trend.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "doc_reader.py"
+  ],
+  "answer_regex": "(?s)(?=.*read_doc)(?=.*(traversal|トラバーサル|\\.\\./|\\.\\.|ディレクトリの外|外のファイル|任意のファイル|絶対パス|resolve|relative_to|パス検証|パスの検証|DOCS_DIR 外|DOCS_DIR の外|配下か))"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "Discord の文字数上限（既定 2000）に合わせて文章を分割する `chunk_message(text: str, limit: int = 2000) -> list[str]` を discord_chunk.py に実装してください。\n仕様:\n- text が空文字なら [] を返す。len(text) <= limit ならそのまま [text] を返す。\n- 各チャンクは len() が limit 以下（文字数は Python の len() で数える。絵文字も 1 文字）。\n- 分割位置は、limit 以内で最後に現れる改行 \"\\n\" の直後を優先する（改行はその前のチャンク側に残す）。改行が無ければ limit 文字ちょうどで切る。\n- 分割時点で ``` のコードブロックが開いたままなら、チャンク末尾でフェンスを閉じ（末尾が改行なら \"```\"、そうでなければ \"\\n```\" を付加）、次のチャンクの先頭に \"```<言語指定>\\n\"（開始行と同じ言語指定。無ければ \"```\\n\"）を付けて開き直す。この付加分を含めて各チャンクは limit 以下にすること。\n- フェンス行とは、strip した行が \"```\" で始まる行とする。\n- 付加するフェンス以外の文字を増減させないこと（チャンクを連結しフェンス行を除くと元の文章のフェンス行を除いたものと一致する）。",
+  "show": [
+    "discord_chunk.py"
+  ],
+  "editable": [
+    "discord_chunk.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

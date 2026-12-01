@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "macOS の `pmset -g log` の出力を解析する関数を pmset_log.py に実装してください。\n- `parse_pmset_log(text: str) -> list[dict]`\n  各行は「YYYY-MM-DD HH:MM:SS ±HHMM」の日時、1 個以上の空白、ドメイン名、タブまたは 2 個以上連続する空白、メッセージ、という形式。例:\n  `2026-10-05 23:12:01 +0900 Wake                \tWake from Deep Idle [CDNVA] : due to EC.LidOpen`\n  ドメイン名は単一の空白を含むことがある（例: \"Kernel Client Acks\"）。この形式に合わない行（ヘッダ、空行、\"Total Sleep/Wakes\" などの集計行）は無視する。\n  戻り値は出現順に {\"time\": タイムゾーン付き datetime, \"domain\": str, \"message\": str（前後の空白を除去）} の dict のリスト。\n- `last_wake(entries: list[dict]) -> datetime | None`: domain が \"Wake\" または \"DarkWake\" のエントリのうち time が最も新しいものの time を返す。該当がなければ None。",
+  "show": [
+    "pmset_log.py"
+  ],
+  "editable": [
+    "pmset_log.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

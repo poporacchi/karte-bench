@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "休診期間の整理関数を closed_days.py に実装してください。日付はすべて \"YYYY-MM-DD\" の文字列、期間は両端を含む (start, end) のタプルです。\n- `merge_closed_ranges(ranges: list[tuple[str, str]]) -> list[tuple[str, str]]`\n  - 重なる期間、および隣接する期間（前の end の翌日が次の start）は 1 つにまとめる。年跨ぎ（\"2026-12-31\" と \"2027-01-01\"）も隣接として扱う。\n  - 入力の順序は問わない。出力は start の昇順。\n  - start > end の期間、または日付形式が不正なものがあれば ValueError。空リスト → []。\n- `is_closed(ranges: list[tuple[str, str]], day: str) -> bool`: day がいずれかの期間に含まれれば True（ranges はマージ済みでなくてよい）。",
+  "show": [
+    "closed_days.py"
+  ],
+  "editable": [
+    "closed_days.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

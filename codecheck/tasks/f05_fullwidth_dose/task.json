@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "dose_parse.py の `parse_dose(text)` は処方メモから用量を (数値, 単位) で取り出す関数ですが、全角で書かれた \"５ｍｇ\" や \"０.２５ｍｇ\"、\"5㎎\" のような表記で ValueError になります。半角・全角どちらでも同じ結果になるよう修正してください（ヒント: unicodedata.normalize(\"NFKC\")）。\n仕様: 単位は mg / g / μg（\"mcg\" は \"μg\" として返す）。数値は float。見つからなければ ValueError。`total_daily_dose_mg(items)` は各要素を mg に換算した合計（g は ×1000、μg は ÷1000）。",
+  "show": [
+    "dose_parse.py"
+  ],
+  "editable": [
+    "dose_parse.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

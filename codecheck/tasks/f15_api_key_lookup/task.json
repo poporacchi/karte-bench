@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "api_key.py の `get_api_key(env, keychain_lookup, key_file)` は、API キーを (1) 環境変数 ANTHROPIC_API_KEY、(2) キーチェーン（keychain_lookup(\"anthropic\") が str または None を返す）、(3) key_file の先頭行、の優先順で探す関数です。しかし環境変数が空文字で設定されていると空文字を返してしまい、キーチェーンの値の前後の改行も残り、key_file が存在しないと FileNotFoundError で落ちます。修正してください。\n仕様: 空文字・空白のみの値は「未設定」として次の候補へ進む。返す値は strip 済み。key_file は存在しなければ飛ばし、存在すれば最初の空でない行を strip して使う（空ファイルは未設定扱い）。どこにも無ければ LookupError。",
+  "show": [
+    "api_key.py"
+  ],
+  "editable": [
+    "api_key.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

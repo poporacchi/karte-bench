@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "agent_config.py はモジュール変数 `_CONFIG`（dict）に設定を読み込んで `get`/`require` で参照する作りで、テストや複数設定の同時利用がしにくい状態です。次のようにリファクタリングしてください（load_config / get / require の挙動は互換のまま）。\n- `class Config` を追加する。`Config.from_text(text) -> Config`（classmethod）で key=value テキストから生成（既存の解析ルール: 空行と # 始まりは無視、最初の = で分割、key/value を strip）。インスタンスメソッド `get(key, default=None)`、`require(key)`（無ければ KeyError）、`__contains__(key)` を持つ。インスタンス同士は独立していること。\n- モジュール関数 `load_config(text)` は Config.from_text で作ったインスタンスを「現在の設定」として保持し、そのインスタンスを返す。`get`/`require` は現在の設定に委譲する。load_config 前に get を呼ぶと default、require は KeyError。\n- モジュールレベルの dict 型のグローバル `_CONFIG` は廃止する。",
+  "show": [
+    "agent_config.py"
+  ],
+  "editable": [
+    "agent_config.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

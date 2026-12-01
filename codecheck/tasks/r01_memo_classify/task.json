@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "memo_classify.py の `classify(text)` は診療メモを主訴カテゴリに分類しますが、キーワードが if 文の中に埋め込まれていて追加・変更がしづらい状態です。次のようにリファクタリングしてください（挙動は変えない）。\n- モジュールレベルに `CATEGORY_KEYWORDS: dict[str, tuple[str, ...]]` を定義し、カテゴリ名をキー、キーワードのタプルを値にする。dict の順序は現在の判定の優先順位（頭痛 → めまい → 認知症 → パーキンソン → しびれ）と同じにする。\n- `classify` は CATEGORY_KEYWORDS を順に走査して最初に一致したカテゴリを返す（if 文の連鎖を書かない。if は 1 つ以下）。どれにも一致しなければ \"その他\"。\n- `classify_all(texts)` は classify を使ってカテゴリごとの件数 dict を返す（現状どおり）。",
+  "show": [
+    "memo_classify.py"
+  ],
+  "editable": [
+    "memo_classify.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,47 @@
+{
+  "_comment": "Shared config for all suites. Generation settings live here only (never hard-coded in the harness). Set endpoint, model and label for your server.",
+  "endpoint": "http://localhost:8080/v1",
+  "model": "your-model-id",
+  "label": "my-run",
+  "api_key": "none",
+  "_sampling": "Qwen思考モードの推奨値。temperature 0（greedy）は思考の繰り返し・暴走の原因になるので使わない",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+  },
+  "sampling_nothink": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+  },
+  "reasoning_effort": "medium",
+  "_tokens": "思考の上限（サーバー側 reasoning_budget_tokens と同じ値）＋本文の枠 = max_tokens。思考が上限まで行っても本文を書ける",
+  "thinking_budget": 32768,
+  "answer_reserve": 8192,
+  "_timeout": "1回の呼び出しの時間切れ = max_tokens ÷ 最低速度 ＋ 300秒。サーバーが速くなっても上限はトークンで決まる",
+  "min_decode_tps": 20,
+  "n_ctx_min": 65536,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "repeats": {
+    "hallucheck": 3,
+    "pointcheck": 3,
+    "l1ja": 3,
+    "codecheck": 2
+  },
+  "codecheck_repair": 2,
+  "tool_max_turns": 8,
+  "return_reasoning_in_history": false,
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001"
+  }
+}

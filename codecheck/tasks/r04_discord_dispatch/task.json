@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "bot_commands.py の `handle_command(cmd, arg)` は Discord bot のコマンド分岐を if/elif で書いていて、コマンドを追加するたびに分岐と help の文字列を手で直す必要があります。次のようにリファクタリングしてください（既存コマンドの出力は変えない）。\n- モジュールレベルに `COMMANDS: dict[str, Callable[[str], str]]` を定義し、コマンド名 → ハンドラ関数（引数 arg: str、戻り値 str）を持たせる。既存の ping, echo, upper, mmse, wol, help をすべて登録する。\n- `handle_command` は COMMANDS を引いて呼び出すだけにする（if は 1 つ以下）。未登録なら \"不明なコマンド: <cmd>\" を返す。\n- help の出力 \"利用可能: echo, help, mmse, ping, upper, wol\" は COMMANDS のキーをソートして生成する（COMMANDS に追加したコマンドが自動的に表示されること）。",
+  "show": [
+    "bot_commands.py"
+  ],
+  "editable": [
+    "bot_commands.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "rx_group.py の `group_patients_by_drug` と `add_tags` は、別々のデータで 2 回呼ぶと前回の結果が混ざって返ってきます（1 回目の呼び出し結果も後から書き換わります）。原因を修正してください。\n仕様: group_patients_by_drug(rows) は {\"drug\": [patient_id, ...]}（出現順、重複あり）を返す。add_tags(memo, tags) は memo の \"tags\" リストに tags を追加した新しい dict を返し、元の memo は変更しない。tags 省略時は空リストを足す。",
+  "show": [
+    "rx_group.py"
+  ],
+  "editable": [
+    "rx_group.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

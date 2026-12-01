@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "PubMed E-utilities の esummary（retmode=json）レスポンスを整形する `parse_esummary(data: dict) -> list[dict]` を esummary.py に実装してください。\n入力は json.loads 済みの dict で、形式は {\"result\": {\"uids\": [\"123\", ...], \"123\": {...}, ...}}。\n各 uid について data[\"result\"][\"uids\"] の順に次の dict を作る:\n- \"pmid\": uid（str）\n- \"title\": item[\"title\"]（無ければ None）\n- \"journal\": item[\"source\"]（無ければ None）\n- \"year\": item[\"pubdate\"] の先頭 4 桁の整数（\"2026 Mar 5\", \"2025\", \"2026 Jan-Feb\" など）。pubdate が無い、または先頭 4 文字が数字でなければ None\n- \"doi\": item[\"articleids\"] の中で idtype == \"doi\" の最初の value（無ければ None）\n- \"authors\": item[\"authors\"] の各要素のうち authtype == \"Author\" のものの name のリスト（authors が無ければ []）\n\"result\" や \"uids\" が無ければ []。uids に対応するエントリが無い、または エントリに \"error\" キーがある場合はその uid をスキップする。",
+  "show": [
+    "esummary.py"
+  ],
+  "editable": [
+    "esummary.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "mask_text.py の `mask_brackets(text)` は、臨床メモ中の【 】で囲まれた部分（患者名など）を \"【***】\" に置き換える関数ですが、1 行に複数の【 】があると間がまとめて消えてしまいます（例: \"【山田】と【佐藤】が来院\" → \"【***】が来院\" になる）。それぞれ個別にマスクされるよう修正してください。`mask_ids` と `mask_all` の仕様は変えないこと。\n仕様: mask_brackets(\"【山田】と【佐藤】\") == \"【***】と【***】\"。【 】の中に改行は含まれないものとし、対応する 】が無い【 はそのまま残す。",
+  "show": [
+    "mask_text.py"
+  ],
+  "editable": [
+    "mask_text.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

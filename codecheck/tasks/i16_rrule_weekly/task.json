@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "iCalendar の週次 RRULE を展開する `expand_weekly(dtstart: date, rrule: str, limit: int = 100) -> list[date]` を rrule_weekly.py に実装してください。\n- rrule は \"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5\" のように \";\" 区切りの KEY=VALUE。キー・値の大文字小文字は区別しない。末尾の \";\" は許容。\n- FREQ が WEEKLY 以外、または無い場合は ValueError。\n- BYDAY: MO,TU,WE,TH,FR,SA,SU のカンマ区切り。無ければ dtstart の曜日のみ。\n- INTERVAL（既定 1）: 何週おきか。週は月曜始まりで、dtstart を含む週を 1 週目とする。1 未満は ValueError。\n- COUNT: 生成する日付の最大数。UNTIL: \"YYYYMMDD\" または \"YYYYMMDDTHHMMSSZ\"（先頭 8 桁の日付部分のみ使い、その日を含む）。\n- 生成されるのは dtstart 以降（dtstart 当日を含む）の日付のみ。昇順で返す。COUNT も UNTIL も無い場合は limit 個で打ち切る。COUNT が limit を超える場合も limit 個で打ち切る。",
+  "show": [
+    "rrule_weekly.py"
+  ],
+  "editable": [
+    "rrule_weekly.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

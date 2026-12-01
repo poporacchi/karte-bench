@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "jsonl_log.py の `log_info` / `log_warn` / `log_error` は JSONL ログの 1 行書き込み処理をそれぞれ重複して持っています。次のようにリファクタリングしてください（出力フォーマットは変えない）。\n- `write_log(path: str, level: str, msg: str, fields: dict | None = None, now: datetime | None = None) -> dict` を追加する。レコードは {\"ts\": now.isoformat(timespec=\"seconds\"), \"level\": level, \"msg\": msg} に fields を追加したもの（キー順もこの順）。now が None なら datetime.now(JST)。json.dumps(ensure_ascii=False) + \"\\n\" で path に追記し、書き込んだレコード dict を返す。\n- level は モジュール定数 `LEVELS = (\"INFO\", \"WARN\", \"ERROR\")` に含まれなければ ValueError。\n- log_info / log_warn / log_error は write_log を呼ぶだけにする（シグネチャ (path, msg, **fields) は維持）。",
+  "show": [
+    "jsonl_log.py"
+  ],
+  "editable": [
+    "jsonl_log.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

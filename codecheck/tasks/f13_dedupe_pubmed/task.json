@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "pubmed_dedupe.py の `dedupe_articles(records)` は PubMed/Crossref から集めた文献 dict（キー \"pmid\", \"doi\", \"title\"。pmid は str か int か None、doi は None の場合もある）の重複を除く関数ですが、DOI の大文字小文字や \"https://doi.org/\" \"doi:\" の接頭辞の違い、pmid の int/str の違いがあると重複が残ります。また、片方に doi が無く pmid だけ一致する組も重複として扱う必要があります。\n仕様: 2 件が同じ pmid（文字列化して比較）または同じ正規化 DOI（小文字化、前後空白除去、\"https://doi.org/\" \"http://doi.org/\" \"doi:\" の接頭辞を除去）を持てば重複。先に出てきた方を残し、順序は保つ。pmid も doi も無い（None/空）レコードは重複判定せずそのまま残す。`normalize_doi(doi)` も同様に修正すること（None/空 → None）。",
+  "show": [
+    "pubmed_dedupe.py"
+  ],
+  "editable": [
+    "pubmed_dedupe.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

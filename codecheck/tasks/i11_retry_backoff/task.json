@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "指数バックオフ付きリトライ `retry(fn, *, attempts=3, base=0.5, factor=2.0, max_delay=None, retry_on=(Exception,), sleep=time.sleep)` を retry.py に実装してください。\n- fn() を呼び、成功したらその戻り値を返す。\n- fn が retry_on のいずれかの例外を送出した場合、残り試行があれば sleep(delay) を呼んでから再試行する。i 回目の失敗（i は 0 始まり）の後の delay は base * factor**i。max_delay が None でなければ delay は min(delay, max_delay)。\n- 合計 attempts 回失敗したら最後の例外をそのまま再送出する（sleep は attempts-1 回だけ呼ばれる）。\n- retry_on に含まれない例外は即座に送出し、sleep は呼ばない。\n- attempts < 1 なら ValueError。\nsleep は差し替え可能（テストでは呼び出し記録用の関数を渡す）。",
+  "show": [
+    "retry.py"
+  ],
+  "editable": [
+    "retry.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

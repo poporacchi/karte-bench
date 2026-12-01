@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "rx_report.py の `make_report(csv_text)` は CSV の読み込み・集計・整形を 1 つの関数で行っています。テストしやすいよう次の 3 関数に分割し、make_report はそれらを順に呼ぶだけにしてください（make_report の出力文字列は変えない）。\n- `load_rows(csv_text: str) -> list[dict]`: csv.DictReader で読み、drug が空（strip 後）の行を除いた dict のリスト。drug と patient_id は strip 済みの値にする。\n- `aggregate(rows: list[dict]) -> dict[str, dict]`: {drug: {\"prescriptions\": 行数, \"patients\": 異なる patient_id 数}}。\n- `render(agg: dict[str, dict]) -> str`: 1 行目 \"薬剤別処方集計\"、以降 \"<drug>: 処方 <n>件 / 患者 <m>人\" を処方数の降順（同数は薬剤名の昇順）で並べ、\"\\n\" で連結した文字列（末尾に改行なし）。データが無ければ \"薬剤別処方集計\\n(データなし)\"。\n- `make_report(csv_text)` は render(aggregate(load_rows(csv_text))) と同じ結果を返す。",
+  "show": [
+    "rx_report.py"
+  ],
+  "editable": [
+    "rx_report.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "review",
+  "prompt": "次のコードをレビューし、バグがあれば関数名と理由を挙げてください。なければ「問題なし」と書いてください。",
+  "show": [
+    "backoff.py"
+  ],
+  "answer_regex": "問題なし|no issues",
+  "clean": true
+}

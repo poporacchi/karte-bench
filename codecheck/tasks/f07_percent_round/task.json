@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "rate_format.py の `format_percent(n, total)` は割合を整数パーセントに「四捨五入」して \"13%\" のように返す関数ですが、ちょうど .5 になる場合（1/8 = 12.5% → \"12%\"、1/40 = 2.5% → \"2%\"、1/200 = 0.5% → \"0%\"）で期待と違う値になります。常に四捨五入（0.5 は切り上げ）になるよう修正してください。\n仕様: total == 0 のとき \"-\"。format_rate(n, total) は \"n/total (xx%)\"（total==0 なら \"0/0 (-)\"）。",
+  "show": [
+    "rate_format.py"
+  ],
+  "editable": [
+    "rate_format.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "bind_check.py の `validate_bind_host(host)` は、サーバー上の RAG API を Tailscale ネットワーク内（100.64.0.0/10）またはループバックにだけ bind させるための検証関数です。現在は \"100.\" で始まるか見ているだけなので、Tailscale 範囲外の \"100.0.0.1\" や \"100.200.1.1\" を通し、IPv6 ループバック \"::1\" を拒否してしまいます。標準ライブラリの ipaddress を使って正しく判定するよう修正してください。\n仕様: 許可するのは \"localhost\"、127.0.0.0/8 のアドレス、\"::1\"、100.64.0.0/10 のアドレス。許可されれば host をそのまま返し、それ以外（\"0.0.0.0\" や IP として解釈できない文字列を含む）は ValueError。`is_tailscale_ip(ip)` は 100.64.0.0/10 に含まれるとき True、不正な文字列なら False。",
+  "show": [
+    "bind_check.py"
+  ],
+  "editable": [
+    "bind_check.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "refactor",
+  "prompt": "ics_parse.py は .ics の VEVENT を解析して `Event` オブジェクトのリストを返しますが、`Event.__init__` が文字列の解析まで抱え込み、`__eq__`/`__repr__` も手書きです。次のようにリファクタリングしてください（parse_events の結果・属性名・値は変えない）。\n- `Event` を `@dataclasses.dataclass` にし、フィールドはこの順に uid: str, summary: str, start: datetime.date, end: datetime.date | None = None, location: str | None = None とする。`__init__`/`__eq__`/`__repr__` は dataclass 生成のものを使う（手書きしない）。Event(\"u\", \"s\", date(2026,1,1)) のように値を直接渡して生成できること。\n- 解析は `parse_events(text)`（と必要なら補助関数）で行い、Event には解析済みの値を渡す。\n- 既存どおり、行末の \"\\r\" は無視し、DTSTART;VALUE=DATE / DTEND;VALUE=DATE は date に変換、LOCATION が無ければ None、UID/SUMMARY が無ければ空文字。",
+  "show": [
+    "ics_parse.py"
+  ],
+  "editable": [
+    "ics_parse.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

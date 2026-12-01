@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "Wake-on-LAN 用のユーティリティを wol.py に実装してください。\n- `parse_mac(mac: str) -> bytes`: MAC アドレス文字列を 6 バイトにする。受け付ける表記: \"AA:BB:CC:DD:EE:FF\"、\"aa-bb-cc-dd-ee-ff\"、\"aabb.ccdd.eeff\"、\"AABBCCDDEEFF\"。大文字小文字は区別しない。前後の空白は無視する。区切りを除いた結果が 16 進 12 桁でなければ ValueError。str 以外（None 等）も ValueError。\n- `format_mac(mac: str) -> str`: 上記いずれかの表記を \"aa:bb:cc:dd:ee:ff\"（小文字・コロン区切り）に正規化する。\n- `magic_packet(mac: str) -> bytes`: 0xFF を 6 バイト、続けて MAC 6 バイトを 16 回繰り返した計 102 バイトを返す。",
+  "show": [
+    "wol.py"
+  ],
+  "editable": [
+    "wol.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

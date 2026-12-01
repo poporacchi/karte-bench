@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+logs/
+runs/
+data/
+*/results/
+bench2_results_*.zip
+tools/capture/
+.env.local
+.env.*.local
+*.pem
+*.key

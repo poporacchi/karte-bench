@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "prompt": "csv_load.py の `load_rows(path)` は処方 CSV（列: patient_id, date, drug）を読み込んで dict のリストを返す関数です。CSV は (a) UTF-8、(b) BOM 付き UTF-8（utf-8-sig）、(c) Excel から出力した cp932（Shift_JIS）のいずれかです。現在は cp932 のファイルで UnicodeDecodeError になり、BOM 付きファイルでは先頭列のキーが \"﻿patient_id\" になって `count_by_drug` が KeyError になります。3 種類すべてを正しく読めるよう修正してください（utf-8-sig で読めなければ cp932 で読む、など）。\n仕様: load_rows は列名をそのままキーにした dict のリスト。count_by_drug(path) は {drug: 行数}。",
+  "show": [
+    "csv_load.py"
+  ],
+  "editable": [
+    "csv_load.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}

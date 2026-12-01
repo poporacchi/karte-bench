@@ -1,0 +1,11 @@
+{
+  "kind": "implement",
+  "prompt": "make_ics(title, start, end, location) を実装してください。start/endは 'YYYY-MM-DD HH:MM'（日本時間）。VCALENDAR/VEVENTを返し、DTSTART/DTENDはTZID=Asia/Tokyo付き、終日予定（時刻なし 'YYYY-MM-DD'）ならVALUE=DATEでDTENDは翌日。改行はCRLF。",
+  "show": [
+    "ics.py"
+  ],
+  "editable": [
+    "ics.py"
+  ],
+  "test_cmd": "python3 -m pytest -q -p no:cacheprovider tests"
+}
