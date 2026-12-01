@@ -27,8 +27,8 @@ Measured on a Mac Studio (M5 Ultra, 256 GB), 2026-12-01 to 2026-12-02.
   part of the result: two of the models repeatedly spent the whole cap on
   thinking and delivered an empty or truncated text. Read a 0 as
   "did not deliver under this cap", not as a judgement of writing quality.
-- Scoring: the rubric (`rubric.md`) was fixed before generation. Muse (Meta's AI,
-  an AI judge) scored the texts blind, without model names; `key.json` is the
+- Scoring: the rubric (`rubric.md`) was fixed before generation. Muse (Meta's AI)
+  scored the texts blind, without model names; `key.json` is the
   blind key, opened only after scoring. Single judge, no inter-rater
   agreement measured. Per-axis scores and the judge's notes are in
   `scores-by-muse.json`.
